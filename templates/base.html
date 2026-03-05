@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}AZExport Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/styles.css' %}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-row">
+        <div class="brand">
+          <a class="brand-link" href="{% url 'home' %}">AZExport User Portal</a>
+        </div>
+        <nav class="nav">
+          {% if user.is_authenticated %}
+            <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+            <form class="nav-form" action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button class="link-button" type="submit">Log out</button>
+            </form>
+          {% else %}
+            <a class="nav-link" href="{% url 'login' %}">Log in</a>
+            <a class="nav-link" href="{% url 'register' %}">Create account</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      {% if messages %}
+        <div class="messages" role="status" aria-live="polite">
+          {% for message in messages %}
+            <div class="message message-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="card">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </body>
+</html>
+
