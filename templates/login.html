@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Log in{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Log in" %}{% endblock %}
 {% block content %}
-  <h1>Log in</h1>
-  <p class="muted">Use your account to access your profile and saved information.</p>
+  <h1>{% trans "Log in" %}</h1>
+  <p class="muted">{% trans "Use your account to access your profile and saved information." %}</p>
 
   <form method="post" novalidate>
     {% csrf_token %}
 
     {% if form.non_field_errors %}
       <div class="error-summary" role="alert" tabindex="-1">
-        <h2>There is a problem</h2>
+        <h2>{% trans "There is a problem" %}</h2>
         <ul>
           {% for error in form.non_field_errors %}
             <li>{{ error }}</li>
@@ -19,7 +20,7 @@
     {% endif %}
 
     <div class="field">
-      <label for="{{ form.username.id_for_label }}">Username</label>
+      <label for="{{ form.username.id_for_label }}">{% trans "Username" %}</label>
       {{ form.username }}
       {% if form.username.errors %}
         <div class="field-error" role="alert">{{ form.username.errors|striptags }}</div>
@@ -27,7 +28,7 @@
     </div>
 
     <div class="field">
-      <label for="{{ form.password.id_for_label }}">Password</label>
+      <label for="{{ form.password.id_for_label }}">{% trans "Password" %}</label>
       {{ form.password }}
       {% if form.password.errors %}
         <div class="field-error" role="alert">{{ form.password.errors|striptags }}</div>
@@ -35,14 +36,14 @@
     </div>
 
     <div class="actions">
-      <button class="button" type="submit">Log in</button>
-      <a class="button button-secondary" href="{% url 'register' %}">Create account</a>
+      <button class="button" type="submit">{% trans "Log in" %}</button>
+      <a class="button button-secondary" href="{% url 'register' %}">{% trans "Create account" %}</a>
     </div>
   </form>
 
   <label class="checkbox">
     <input type="checkbox" id="id_show_password" />
-    Show password
+    {% trans "Show password" %}
   </label>
 
   <script>

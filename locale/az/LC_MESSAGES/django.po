@@ -1,0 +1,182 @@
+# Azerbaijani translations for AZExport User Portal.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-05 08:27+0000\n"
+"PO-Revision-Date: 2026-03-05 08:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: website/templates/base.html:9
+msgid "AZExport Portal"
+msgstr "AZExport Portalı"
+
+#: website/templates/base.html:13
+msgid "Skip to main content"
+msgstr "Əsas məzmuna keç"
+
+#: website/templates/base.html:18
+msgid "AZExport portal home"
+msgstr "AZExport portalının ana səhifəsi"
+
+#: website/templates/base.html:36
+msgid "Business Networking Portal"
+msgstr "Biznes Şəbəkəsi Portalı"
+
+#: website/templates/base.html:46
+msgid "Language"
+msgstr "Dil"
+
+#: website/templates/base.html:52
+msgid "Change"
+msgstr "Dəyiş"
+
+#: website/templates/base.html:62
+msgid "Profile"
+msgstr "Profil"
+
+#: website/templates/base.html:66
+msgid "Log out"
+msgstr "Çıxış"
+
+#: website/templates/base.html:74 website/templates/login.html:3
+#: website/templates/login.html:5 website/templates/login.html:39
+msgid "Log in"
+msgstr "Daxil ol"
+
+#: website/templates/base.html:81 website/templates/login.html:40
+#: website/templates/register.html:3 website/templates/register.html:5
+#: website/templates/register.html:68
+msgid "Create account"
+msgstr "Hesab yarat"
+
+#: website/templates/login.html:6
+msgid "Use your account to access your profile and saved information."
+msgstr ""
+"Profilinizə və yadda saxlanmış məlumatlarınıza daxil olmaq üçün hesabınızdan "
+"istifadə edin."
+
+#: website/templates/login.html:13 website/templates/profile.html:13
+#: website/templates/register.html:13
+msgid "There is a problem"
+msgstr "Problem var"
+
+#: website/templates/login.html:23 website/templates/register.html:28
+msgid "Username"
+msgstr "İstifadəçi adı"
+
+#: website/templates/login.html:31 website/templates/register.html:44
+msgid "Password"
+msgstr "Şifrə"
+
+#: website/templates/login.html:46
+msgid "Show password"
+msgstr "Şifrəni göstər"
+
+#: website/templates/profile.html:3 website/templates/profile.html:5
+msgid "Your profile"
+msgstr "Sizin profiliniz"
+
+#: website/templates/profile.html:6
+msgid "Create, review, and update the information we have on file."
+msgstr "Sistemdə olan məlumatlarınızı yaradın, nəzərdən keçirin və yeniləyin."
+
+#: website/templates/profile.html:29
+msgid "Full name"
+msgstr "Ad və soyad"
+
+#: website/templates/profile.html:35
+msgid "Position"
+msgstr "Vəzifə"
+
+#: website/templates/profile.html:41
+msgid "Company name"
+msgstr "Şirkət adı"
+
+#: website/templates/profile.html:47
+msgid "Company address"
+msgstr "Şirkət ünvanı"
+
+#: website/templates/profile.html:53
+msgid "Phone"
+msgstr "Telefon"
+
+#: website/templates/profile.html:59
+msgid "Website"
+msgstr "Vebsayt"
+
+#: website/templates/profile.html:66
+msgid "Services"
+msgstr "Xidmətlər"
+
+#: website/templates/profile.html:72
+msgid "Keywords"
+msgstr "Açar sözlər"
+
+#: website/templates/profile.html:80
+msgid "Example pictures"
+msgstr "Nümunə şəkillər"
+
+#: website/templates/profile.html:82
+msgid "Existing uploaded images"
+msgstr "Mövcud yüklənmiş şəkillər"
+
+#: website/templates/profile.html:85
+msgid "Uploaded example image"
+msgstr "Yüklənmiş nümunə şəkil"
+
+#: website/templates/profile.html:88
+msgid "Remove"
+msgstr "Sil"
+
+#: website/templates/profile.html:94
+msgid "No images uploaded yet."
+msgstr "Hələ şəkil yüklənməyib."
+
+#: website/templates/profile.html:98
+msgid "Add images"
+msgstr "Şəkil əlavə et"
+
+#: website/templates/profile.html:100
+msgid "You can select multiple images."
+msgstr "Bir neçə şəkil seçə bilərsiniz."
+
+#: website/templates/profile.html:104
+msgid "Save profile"
+msgstr "Profili yadda saxla"
+
+#: website/templates/register.html:6
+msgid "Create your account to save and manage your profile information."
+msgstr "Profil məlumatlarınızı saxlamaq və idarə etmək üçün hesab yaradın."
+
+#: website/templates/register.html:36
+msgid "Email (optional)"
+msgstr "E-poçt (istəyə bağlı)"
+
+#: website/templates/register.html:55
+msgid "Confirm password"
+msgstr "Şifrəni təsdiqləyin"
+
+#: website/templates/register.html:64
+msgid "Show passwords"
+msgstr "Şifrələri göstər"
+
+#: website/templates/register.html:69
+msgid "Back to login"
+msgstr "Daxil olmağa qayıt"
+
+#~ msgid "AZExport"
+#~ msgstr "AZExport"
+
+#~ msgid "MeetUp"
+#~ msgstr "MeetUp"
+
+#~ msgid "User Portal"
+#~ msgstr "İstifadəçi Portalı"

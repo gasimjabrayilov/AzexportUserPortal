@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+.envrc
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+media/
+
+# Environment / secrets
+.env
+*.env
+*.key
+
+# i18n build artifacts (keep .po files)
+*.mo
+
+# Testing / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# IDEs / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
