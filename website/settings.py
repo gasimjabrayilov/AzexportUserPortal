@@ -27,6 +27,11 @@ load_dotenv(BASE_DIR / ".env")
 if "test" in sys.argv:
     os.environ["DATABASE_URL"] = f"sqlite:///{(BASE_DIR / 'test_db.sqlite3')}"
 
+# Vercel's filesystem is read-only except for /tmp. If DATABASE_URL is not provided,
+# keep the default SQLite DB in /tmp so basic reads/writes don't crash the function.
+VERCEL = os.environ.get("VERCEL") == "1"
+DEFAULT_SQLITE_PATH = (Path("/tmp") / "db.sqlite3") if VERCEL else (BASE_DIR / "db.sqlite3")
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
@@ -39,6 +44,18 @@ SECRET_KEY = os.environ.get(
 DEBUG = os.environ.get("DEBUG", "1") == "1"
 
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()]
+if VERCEL and not ALLOWED_HOSTS:
+    ALLOWED_HOSTS = [".vercel.app", "localhost", "127.0.0.1"]
+
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if o.strip()
+]
+if VERCEL and not CSRF_TRUSTED_ORIGINS:
+    vercel_url = os.environ.get("VERCEL_URL")
+    if vercel_url:
+        CSRF_TRUSTED_ORIGINS = [f"https://{vercel_url}"]
 
 
 # Application definition
@@ -90,7 +107,7 @@ WSGI_APPLICATION = 'website.wsgi.application'
 DATABASES = {
     "default": dj_database_url.config(
         env="DATABASE_URL",
-        default=f"sqlite:///{(BASE_DIR / 'db.sqlite3')}",
+        default=f"sqlite:///{DEFAULT_SQLITE_PATH}",
         conn_max_age=60,
     )
 }
@@ -138,6 +155,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# Needed for `collectstatic` (and for platforms that expect static artifacts at build time).
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Allow updating logos via `website/templates/logos/*` while still serving them as static assets.
 STATICFILES_DIRS = [
